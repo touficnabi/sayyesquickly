@@ -3,10 +3,10 @@ import styles from '../styles/PortfolioItem.module.scss';
 import Image from 'next/image';
 // import Link from 'next/link';
 
-const PortfolioItem = ({reversed, book, name, image, bookUrl, children}) => {
-    if (book){
-        return(
-            <div itemScope itemType="https://schema.org/Book" className={ reversed ? `${styles.portfolio} ${styles.reversed}` : styles.portfolio} style={book? {padding: '100px 0', margin : '0'} : ''} >
+const PortfolioItem = ({ reversed, book, name, image, bookUrl, children }) => {
+    if (book) {
+        return (
+            <div itemScope itemType="https://schema.org/Book" className={reversed ? `${styles.portfolio} ${styles.reversed}` : styles.portfolio} style={book ? { padding: '100px 0', margin: '0' } : ''} >
                 <Container fluid className={styles.book}>
                     <Row className="justify-content-center">
                         <Col md={10}>
@@ -32,7 +32,7 @@ const PortfolioItem = ({reversed, book, name, image, bookUrl, children}) => {
     }
 
     return (
-        <div className={ reversed ? `${styles.portfolio} ${styles.reversed}` : styles.portfolio}>
+        <div className={reversed ? `${styles.portfolio} ${styles.reversed}` : styles.portfolio}>
             <Container>
                 <Row className="justify-content-center">
                     <Col md={10}>
