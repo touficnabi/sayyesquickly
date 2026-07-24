@@ -6,7 +6,8 @@ import { Container, Row, Col } from 'react-bootstrap';
 import Hero from '../component/Hero';
 import Articles from '../component/Articles';
 import { Parallax } from 'react-parallax';
-import renderHTML from 'react-render-html';
+// import renderHTML from 'react-render-html';
+import parse from 'html-react-parser';
 
 import Logo from '../public/img/logo-transparent.png';
 import Russell from '../public/img/russell-martin.jpeg';
@@ -14,7 +15,7 @@ import BookIcon from '../public/img/book-icon.png';
 import FilmIcon from '../public/img/film-icon.png'
 import VSlider from '../component/VSlider';
 
-export default function Home({homepageData, posts, russell_imageData}) {
+export default function Home({ homepageData, posts, russell_imageData }) {
     return (
         <>
             <Head>
@@ -39,7 +40,7 @@ export default function Home({homepageData, posts, russell_imageData}) {
                                     </Col>
                                 </Row>
                                 <div className="center_items">
-                                    <Link href={homepageData.acf.home_about_button_link}><a className="button solid alt-green">{homepageData.acf.home_about_button_text}</a></Link> 
+                                    <Link href={homepageData.acf.home_about_button_link}><a className="button solid alt-green">{homepageData.acf.home_about_button_text}</a></Link>
                                 </div>
                             </Col>
                         </Row>
@@ -53,7 +54,7 @@ export default function Home({homepageData, posts, russell_imageData}) {
                             </Col>
                         </Row>
                     </Container>
-                </section> 
+                </section>
                 <section className={styles.russell}>
                     <Container>
                         <Row className="justify-content-center align-items-center">
@@ -63,7 +64,7 @@ export default function Home({homepageData, posts, russell_imageData}) {
                                 <Link href={homepageData.acf.homepage_russell_button.button_link}><a className="button solid">{homepageData.acf.homepage_russell_button.button_text}</a></Link>
                             </Col>
                             <Col lg={5} md={10} className="mt-5 mt-lg-0">
-                                <div className="flex-center" style={{position: "relative", display: 'block'}}><Image loading="lazy" placeholder="blur" src={Russell} alt="Russell Martin" /></div>
+                                <div className="flex-center" style={{ position: "relative", display: 'block' }}><Image loading="lazy" placeholder="blur" src={Russell} alt="Russell Martin" /></div>
                                 {/* <div className="flex-center" style={{position: "relative", display: 'block'}}><Image loading="lazy" layout='fill' src={homepageData.acf.russell_image} alt="Russell Martin" /></div> */}
                                 {/* <img src="img/russell-martin.jpeg" alt="Russell Martin" /> */}
                             </Col>
@@ -96,7 +97,7 @@ export default function Home({homepageData, posts, russell_imageData}) {
                 <section className={`${styles.books_films} no-padding`}>
                     <Container fluid>
                         <Row>
-                            <Col lg={6} className={`${styles.half} book`} style={homepageData.acf.book_film_section.book_bg_img ? {backgroundImage: `url(${homepageData.acf.book_film_section.book_bg_img})`} : {}}>
+                            <Col lg={6} className={`${styles.half} book`} style={homepageData.acf.book_film_section.book_bg_img ? { backgroundImage: `url(${homepageData.acf.book_film_section.book_bg_img})` } : {}}>
                                 <div className="books col col-md-6 mx-auto">
                                     <div className="w-100 m-auto">
                                         {/* <img src="/img/book-icon.png" alt="books by Russell Martin" /> */}
@@ -107,7 +108,7 @@ export default function Home({homepageData, posts, russell_imageData}) {
                                     </div>
                                 </div>
                             </Col>
-                            <Col lg={6} className={`${styles.half} film`} style={homepageData.acf.book_film_section.film_bg_img ? {backgroundImage: `url(${homepageData.acf.book_film_section.film_bg_img})`} : {}}>
+                            <Col lg={6} className={`${styles.half} film`} style={homepageData.acf.book_film_section.film_bg_img ? { backgroundImage: `url(${homepageData.acf.book_film_section.film_bg_img})` } : {}}>
                                 <div className="films col col-md-6 mx-auto">
                                     <div className="w-100 m-auto">
                                         {/* <img src="/img/film-icon.png" alt="Films by Russell Martin" /> */}
@@ -125,19 +126,19 @@ export default function Home({homepageData, posts, russell_imageData}) {
                 <Articles id="home-article" posts={posts} />
                 <section className={styles.name}>
                     <Container>
-                            <Row className="justify-content-center">
-                                <Col md={10}>
-                                    <div className={styles.name_box}>
-                                        <div className="flex-center"><Image src={Logo} alt="Say Yes Quickly Logo" width={114} height={114} /></div>
-                                        <p className="text-center">{renderHTML(homepageData.acf.about_the_name)}</p>
-                                        <div className="flex-center"><Link href={homepageData.acf.button.button_link}><a className="button solid mt-5">{homepageData.acf.button.button_text}</a></Link></div>
-                                    </div>
-                                </Col>
-                            </Row>
+                        <Row className="justify-content-center">
+                            <Col md={10}>
+                                <div className={styles.name_box}>
+                                    <div className="flex-center"><Image src={Logo} alt="Say Yes Quickly Logo" width={114} height={114} /></div>
+                                    <p className="text-center">{parse(homepageData.acf.about_the_name)}</p>
+                                    <div className="flex-center"><Link href={homepageData.acf.button.button_link}><a className="button solid mt-5">{homepageData.acf.button.button_text}</a></Link></div>
+                                </div>
+                            </Col>
+                        </Row>
                     </Container>
                 </section>
                 <section className={`${styles.quote} no-padding`}>
-                    <Parallax bgImage={homepageData.acf.bottom_block_background ? homepageData.acf.bottom_block_background : './img/point-lookout.jpeg'} strength={240} renderLayer={percentage => ( <div data-percentage={percentage} /> )}>
+                    <Parallax bgImage={homepageData.acf.bottom_block_background ? homepageData.acf.bottom_block_background : './img/point-lookout.jpeg'} strength={240} renderLayer={percentage => (<div data-percentage={percentage} />)}>
                         <Container>
                             <Row className="justify-content-center">
                                 <Col md={9}>

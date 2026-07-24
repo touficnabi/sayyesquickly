@@ -1,5 +1,6 @@
 import Head from "next/head";
-import renderHTML from 'react-render-html';
+// import renderHTML from 'react-render-html';
+import parse from 'html-react-parser';
 import { Container, Row, Col } from 'react-bootstrap';
 
 const Custom404 = ({ pageContent }) => {
@@ -15,7 +16,7 @@ const Custom404 = ({ pageContent }) => {
                         <Row>
                             <Col lg={12}>
                                 <div className="text-center">
-                                    {renderHTML(pageContent.content.rendered)}
+                                    {parse(pageContent.content.rendered)}
                                 </div>
                             </Col>
                         </Row>
