@@ -56,12 +56,12 @@
                 border-top-right-radius: .3rem;
                 overflow: hidden;
 
-                > div {
-                    width: 100%;
+                > span {
+                    width: 100% !important;
                     top: 50%;
                     transform: translateY(-50%);
-                    >div {
-                        width: 100%;
+                    >span {
+                        width: 100% !important;
                         img {width: 100%;}
                     }
                 }
