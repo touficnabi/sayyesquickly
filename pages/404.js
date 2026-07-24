@@ -2,21 +2,21 @@ import Head from "next/head";
 import renderHTML from 'react-render-html';
 import { Container, Row, Col } from 'react-bootstrap';
 
-const Custom404 = ({pageContent}) => {
-    console.log('tofi', pageContent);
+const Custom404 = ({ pageContent }) => {
+    // console.log('tofi', pageContent);
     return (
         <>
             <Head>
                 <title>Sorry! The page is not available - SayYesQuickly</title>
             </Head>
-            <main style={{marginTop: 79}}>
+            <main style={{ marginTop: 79 }}>
                 <section>
                     <Container>
                         <Row>
                             <Col lg={12}>
                                 <div className="text-center">
-                                    {renderHTML(pageContent.content.rendered)}    
-                                </div> 
+                                    {renderHTML(pageContent.content.rendered)}
+                                </div>
                             </Col>
                         </Row>
                     </Container>
