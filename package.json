@@ -32,7 +32,9 @@
     "react-parallax": "^3.3.0",
     "react-responsive": "^9.0.0-beta.5",
     "sass": "^1.35.1",
-    "slick-carousel": "^1.8.1"
+    "slick-carousel": "^1.8.1",
+    "swr": "^2.5.1",
+    "unfetch": "^4.2.0"
   },
   "devDependencies": {
     "eslint": "7.30.0",
