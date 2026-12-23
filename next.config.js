@@ -2,6 +2,7 @@ const path = require('path')
 
 module.exports = {
   reactStrictMode: true,
+  swcMinify: true,
   images: {
     domains: ['cms.sayyesquickly.net'],
     formats: ['image/avif', 'image/webp'],
@@ -9,6 +10,14 @@ module.exports = {
   sassOptions: {
     includePaths: [path.join(__dirname, 'styles')],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/coaching',
+        destination: '/who-we-are',
+      },
+    ]
+  }
 }
 
 // const withPlugins = require('next-compose-plugins')
