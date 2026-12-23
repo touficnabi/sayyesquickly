@@ -10,6 +10,14 @@ module.exports = {
   sassOptions: {
     includePaths: [path.join(__dirname, 'styles')],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/coaching',
+        destination: '/who-we-are',
+      },
+    ]
+  }
 }
 
 // const withPlugins = require('next-compose-plugins')
