@@ -40,7 +40,7 @@ const Footer = () => {
                     <li><Link href="/#home-article">Articles</Link></li>
                     <li><Link href="/contact">Contact</Link></li> */}
                     {/* <li>Sitemap</li> */}
-                    <li><Link href="/#">Sitemap</Link></li>
+                    <li><Link href="/sitemap">Sitemap</Link></li>
                 </ul>
                 <div style={{ marginTop: 30 }}>
                     <script src='https://apps.elfsight.com/p/platform.js' defer></script>
